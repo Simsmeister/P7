@@ -191,7 +191,8 @@ namespace P7
 
             bool visible = game.PathsVisible && !game.replay.IsActive;
             hud.gameObject.SetActive(visible);
-            hud.SetPositionAndRotation(game.Origin + game.Frame * new Vector3(0, .10f, 2.8f), game.Frame);
+            // Raised from .10 (2026-11-23 video): lower, its bars and TRACKING PAUSED sat on top of the coach card's title.
+            hud.SetPositionAndRotation(game.Origin + game.Frame * new Vector3(0, HudHeight, 2.8f), game.Frame);
 
             float dt = Time.unscaledDeltaTime;
             float countSpeed = Mathf.Max(3000, Mathf.Abs(Points - shownPoints) * 9);
@@ -236,11 +237,14 @@ namespace P7
             }
             bonusHalo.widthMultiplier = .003f * bonusPulse;
 
-            Vector3 above = new Vector3(0, .17f + .015f * bonusPulse, -.015f);
+            // Below the ring (was above it), where it does not cover the coach card's title.
+            Vector3 above = new Vector3(0, -.15f - .015f * bonusPulse, -.015f);
             bonusText.transform.SetPositionAndRotation(target + game.Frame * above, game.Frame);
             bonusText.transform.localScale = Vector3.one * (1 + .13f * bonusPulse);
             bonusText.text = "+" + TrackingBonus.StreakPoints + "   x" + TrackingBonus.Multiplier + "\n<size=24>PERFECT FLOW</size>";
         }
+
+        public const float HudHeight = .25f;
 
         void CreateHud()
         {
@@ -248,12 +252,12 @@ namespace P7
             hud.SetParent(transform, false);
 
             scoreText = CreateText("Session points", hud, Vector3.zero, .022f, new Color(.65f, .78f, .85f));
-            streakText = CreateText("Rep streak", hud, new Vector3(0, -.12f, 0), .007f, Ice);
+            streakText = CreateText("Rep streak", hud, new Vector3(0, -.12f, 0), .009f, Ice);
             completionText = CreateText("Completion accent", hud, new Vector3(0, .19f, 0), .009f, Gold);
             trackingWarning = CreateText("Tracking warning", hud, new Vector3(0, -.33f, 0), .007f, Gold);
             trackingWarning.text = "TRACKING PAUSED";
-            CreateText("Energy label", hud, new Vector3(-.39f, -.18f, 0), .0055f, Ice).text = "ENERGY";
-            CreateText("Flow label", hud, new Vector3(-.39f, -.24f, 0), .0055f, FlowColor).text = "FLOW";
+            CreateText("Energy label", hud, new Vector3(-.39f, -.18f, 0), .0075f, Ice).text = "ENERGY";
+            CreateText("Flow label", hud, new Vector3(-.39f, -.24f, 0), .0075f, FlowColor).text = "FLOW";
 
             SetBar(CreateLine("Energy rail", hud, .006f, RailColor), -.18f, 1);
             SetBar(CreateLine("Flow rail", hud, .004f, RailColor), -.24f, 1);

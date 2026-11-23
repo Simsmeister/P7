@@ -583,6 +583,15 @@ public static class P7Tests
             && csvLines[1].Split(',').Length == TherapistView.CsvHeader.Split(',').Length,
             "therapist-view.csv has a header and one row per repetition");
 
+        // Arm colours must not look like the ring's states (2026-11-23 video: a red left arm read as "far").
+        foreach (int side in new[] { 0, 1 })
+            foreach (var state in new[] { ExerciseGame.FarColor, ExerciseGame.NearColor, ExerciseGame.OnTargetColor })
+            {
+                Color.RGBToHSV(ExerciseGame.ArmColor(side), out float ha, out _, out _);
+                Color.RGBToHSV(state, out float hs, out _, out _);
+                float d = Mathf.Abs(ha - hs);
+                Check(Mathf.Min(d, 1 - d) > .1f, "Arm colours are clearly different from red, yellow and green");
+            }
         string colours = Array.Find(ExerciseGame.TutorialIntroPages, p => p.StartsWith("COLOURS")) ?? "";
         foreach (var c in new[] { ExerciseGame.FarColor, ExerciseGame.NearColor, ExerciseGame.OnTargetColor, ExerciseGame.ArmColor(0),
                      ExerciseGame.ArmColor(1), new Color(.2f, .85f, 1), new Color(1, .55f, .1f) })

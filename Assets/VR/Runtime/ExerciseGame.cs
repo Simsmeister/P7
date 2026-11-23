@@ -109,7 +109,7 @@ namespace P7
 
             // Colours must match FarColor, NearColor, OnTargetColor, ArmColor and the depth guide (checked in P7Tests).
             "COLOURS - AM I IN?\n"
-            + "Ball = your hand: <color=#FF334C>red</color> is the left arm, <color=#1AFF73>green</color> is the right arm.\n"
+            + "Ball = your hand: <color=#8C59FF>purple</color> is the left arm, <color=#FF40BF>pink</color> is the right arm.\n"
             + "Ring: <color=#FF3326>red</color> = far, <color=#FFD91A>yellow</color> = close, <color=#26FF4C>GREEN = you are in</color>.\n"
             + "Keep the ring green the whole way to get PERFECT.\n"
             + "Thin line: <color=#33D9FF>blue</color> = reach further, <color=#FF8C1A>orange</color> = come closer.",
@@ -156,7 +156,9 @@ namespace P7
         RepetitionResult current;
         MaterialPropertyBlock targetTint;
 
-        public static Color ArmColor(int side) => side == 0 ? new Color(1, .2f, .3f) : new Color(.1f, 1, .45f);
+        // Purple and pink, outside the ring's red-yellow-green and the depth line's cyan and orange (changed 2026-11-23:
+        // the old red and green arms looked like "far" and "in" in a gameplay video).
+        public static Color ArmColor(int side) => side == 0 ? new Color(.55f, .35f, 1) : new Color(1, .25f, .75f);
 
         public SavedSettings Settings
         {

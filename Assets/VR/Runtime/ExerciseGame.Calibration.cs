@@ -347,7 +347,7 @@ namespace P7
                 reachInfo = "Reach change: " + (forward * 100).ToString("F1") + " cm forward. ";
             }
 
-            string arm = ActiveSide == 0 ? "LEFT (RED)" : "RIGHT (GREEN)";
+            string arm = ActiveSide == 0 ? "LEFT (PURPLE)" : "RIGHT (PINK)";
             return "SET YOUR RANGE - YOUR " + arm + " ARM\n" + posture + "\n" + status
                 + "\nCoach = movement example. Stop at your own comfortable limit.\n" + reachInfo + captureMessage;
         }
