@@ -101,7 +101,11 @@ namespace P7
             float sign = side == 0 ? -1 : 1;
             Vector3 shoulder = new Vector3(sign * .18f, -.25f, 0);
             Vector3 hip = new Vector3(0, -.85f, 0);
-            Vector3 elbow = SessionReplay.EstimateElbow(shoulder, hand, new Vector3(sign * .3f, -.4f, -.2f));
+            // External rotation: the elbow stays tucked at the side (the pivot straight below the shoulder) and only the
+            // forearm rotates out, as in the expert's exercise. The arm IK bent the elbow away and up instead.
+            Vector3 elbow = profile.movement == ExerciseMovement.ExternalRotation
+                ? pivot
+                : SessionReplay.EstimateElbow(shoulder, hand, new Vector3(sign * .3f, -.4f, -.2f));
 
             SetPoints(body,
                 P(new Vector3(-.18f, -1.55f, 0)), P(hip), P(new Vector3(.18f, -1.55f, 0)), P(hip),
