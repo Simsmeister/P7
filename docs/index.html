@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shoulder Flow – P7 project portfolio (Group 704)</title>
+  <meta name="description" content="Development process of Shoulder Flow, an adaptive VR game for shoulder rehabilitation. 7th semester Medialogy project, Aalborg University Copenhagen, Group 704.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Shoulder Flow</h1>
+    <p class="sub">An adaptive VR game for shoulder rehabilitation on Meta Quest 3 &middot; 7th semester Medialogy, Aalborg University Copenhagen &middot; Group 704: Simon Sand Andersen, Tristan Samuel Alanne, Frederik Larsen, Emil Carstensen</p>
+    <img src="assets/images/fig01_opening_gameplay.jpg" alt="The game seen from the headset: a glowing line, the target ring, the coach figure and the score">
+  </div>
+</header>
+
+<nav class="toc" aria-label="Contents">
+  <ul>
+    <li><a href="#plan">Planning</a></li>
+    <li><a href="#how">How we worked</a></li>
+    <li><a href="#design">Design process</a></li>
+    <li><a href="#supervision">Supervisor meetings</a></li>
+    <li><a href="#tests">Tests</a></li>
+    <li><a href="#devlog">Development log</a></li>
+  </ul>
+</nav>
+
+<main class="wrap">
+
+<p style="margin-top:32px">This page documents the development process behind the project. The player follows a glowing line with the controller through three shoulder exercises, and an adaptive coach adjusts range and speed per exercise and arm. The results are in the paper; the code is at <a href="https://github.com/Simsmeister/P7">github.com/Simsmeister/P7</a>.</p>
+
+<section id="plan">
+  <h2>Planning: Gantt chart and backcasting</h2>
+  <figure class="scroll-x">
+    <img src="assets/images/gantt.png" alt="Gantt chart from Miro, September 2026 to January 2027">
+    <figcaption>The project plan in Miro, September 2026 to January 2027.</figcaption>
+  </figure>
+  <p>We planned backwards from the fixed dates: the hand-in in mid-December and the exams in January. The report and AV production needed the last weeks, so test data had to be processed by early December. That put the final tests at the end of November, implementation before mid-November, and a pilot test on 11 November so there was time for a second iteration. The hand-ins in our three courses were added to the same chart so they would not collide with the test weeks.</p>
+</section>
+
+<section id="how">
+  <h2>How we worked</h2>
+  <p>The project ran in three iterations:</p>
+  <ul>
+    <li><strong>Concept (September–October):</strong> problem framing, literature and interviews with two physiotherapists.</li>
+    <li><strong>Iteration 1 (October–11 November):</strong> the first playable game, ending with a pilot test.</li>
+    <li><strong>Iteration 2 (12–24 November):</strong> fixes from the pilot, ending with the user test and the expert tests.</li>
+  </ul>
+  <p>From November we tracked the work on a task board with five columns: decisions, implementation, testing, report and hand-in. Cards were added after meetings and tests, for example from the to-do list we wrote after the pilot on 12 November, and moved to complete when done. All 62 cards were completed.</p>
+  <figure>
+    <img src="assets/images/taskboard.jpg" alt="Task board with columns Decisions, Implementation, Testing, Report and Hand-in, all cards marked complete">
+    <figcaption>The task board at hand-in.</figcaption>
+  </figure>
+</section>
+
+<section id="design">
+  <h2>Design process</h2>
+  <p><strong>Brainstorm (13–14 October).</strong> Our first idea was a parry game: block projectiles with the hand, earn a multiplier for following the optimal line, and attack an adaptive AI opponent. After the expert interviews we dropped the opponent, because the physiotherapists stressed movement quality over quantity, and an exercise sheet from one of them gave us three exercises: scaption, serratus reach and external rotation.</p>
+  <p><strong>Design notes (2 November).</strong> We decided to keep the movements clinically correct and put the game into the feedback instead:</p>
+  <ul>
+    <li>A continuous glowing line to follow, in a night theme inspired by rhythm games.</li>
+    <li>Score, and a multiplier for perfect repetitions in a row.</li>
+    <li>A soft tone while on the line, rising notes for streaks, and a gentle dampening instead of an error sound.</li>
+    <li>A line that fills as it is followed, a hand trail and completion effects.</li>
+    <li>Precision labels, a round summary and a positive ending.</li>
+  </ul>
+  <figure>
+    <img src="assets/images/fig_ring_states.jpg" alt="The target ring going from red through orange to green">
+    <figcaption>The target ring turns green only when the hand is close enough to count towards a perfect repetition.</figcaption>
+  </figure>
+</section>
+
+<section id="supervision">
+  <h2>Supervisor meetings</h2>
+  <ul class="timeline">
+    <li><span class="date">22 September</span> The first idea did not cover the semester theme, Adaptive Media Systems, well enough. We narrowed it to one body part and dropped a planned company collaboration.</li>
+    <li><span class="date">6 October</span> The shoulder direction was accepted. Build a proof of concept for physiotherapists, document the design process, and let expert evaluations assess the adaptation while the user test measures usability and engagement.</li>
+    <li><span class="date">20 October</span> Feedback on the introduction draft: the age range 18&ndash;55 was too broad and should be narrowed, medical terms such as the rotator cuff must be explained, and raw numbers are preferred over percentages. The success criteria became that the exercises are done correctly, judged by the experts, and that players are engaged, measured with engagement scales.</li>
+    <li><span class="date">2 November</span> First meeting with a new supervisor: a walkthrough of the report and the prototype, and whether design choices for rewards and gamification need scientific sources.</li>
+    <li><span class="date">17 November</span> AI use goes in the acknowledgements, Methods is written in past tense, the appendix stays at the end, and the survey stays in English. A follow-up test with the experts and a question about shoulder injuries in the survey were both approved.</li>
+    <li><span class="date">1 December</span> Questions about where to report the pilot test and how many participants the user test needed.</li>
+    <li><span class="date">8 December</span> Feedback on the paper draft: move the expert material out of the introduction, move engagement theory to Related Work, add sources to Methods, explain why the difficulty adapts, describe the pilot test briefly, and keep the power analysis for future work.</li>
+  </ul>
+</section>
+
+<section id="tests">
+  <h2>Tests</h2>
+  <h3>Pilot test (11 November)</h3>
+  <p>Four Medialogy students played for 8–10 minutes while thinking aloud, then answered the UES-SF and SUS and a short interview. Targets were out of reach for some (one nearly lost balance), the depth of the ring was hard to judge, and the tutorial text disappeared too quickly.</p>
+  <p><strong>Changes:</strong> a reach limit and a floor ring, a 3D target ring, a tutorial that waits for the player, scaption lowered to 120°, slower and smaller difficulty steps, a stop button and a therapist view.</p>
+  <h3>User test (late November)</h3>
+  <p>Eleven peers aged 18–35 played with a spotter beside them, then answered a background survey, a demand-fit item per exercise, the UES-SF and two Video Game Demand Scale subscales, followed by an interview. They found the game engaging and the exercises mostly right in difficulty; calibration, written text and depth were the main problems.</p>
+  <h3>Expert test (27 November)</h3>
+  <p>Both physiotherapists played a session, saw the therapist view and were interviewed. They saw the game as a supplement for screened patients and pointed to the scapula, which the game cannot track.</p>
+  <figure>
+    <img src="assets/images/fig_therapist_view.jpg" alt="The therapist view with repetitions and graphs per exercise and arm">
+    <figcaption>The therapist view added in iteration 2.</figcaption>
+  </figure>
+  <p><strong>After the final tests</strong> the build was frozen. The findings went into the paper as future work: a calibration that records the reachable range, fewer written instructions, a stronger depth cue and detection of scapular compensation.</p>
+</section>
+
+<section id="devlog">
+  <h2>Development log</h2>
+  <p class="muted">Milestones from the Git history (62 commits, October–December 2026).</p>
+  <ul class="timeline">
+    <li><span class="date">15 October</span> Repository and first scene.</li>
+    <li><span class="date">23–29 October</span> First playable prototype.</li>
+    <li><span class="date">4–5 November</span> Feedback and rewards from the design notes, night theme, user interface.</li>
+    <li><span class="date">8–10 November</span> Neural-network coach; pilot build.</li>
+    <li><span class="date">17–18 November</span> Iteration 2: reach limit, tutorial, 3D ring, safeguards, therapist view.</li>
+    <li><span class="date">23–24 November</span> Final visual fixes; user test, then expert tests on 27 November.</li>
+    <li><span class="date">December</span> Report and README.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>Group 704 &middot; Medialogy, Aalborg University Copenhagen &middot; 2026</footer>
+
+</body>
+</html>
